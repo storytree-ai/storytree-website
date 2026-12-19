@@ -5,19 +5,28 @@ packages:
   - storytree/packages/app-setup
   - storytree/packages/arc-surface
   - storytree/packages/base-dev-loop
+  - storytree/packages/ci-harvest
   - storytree/packages/ci-health
+  - storytree/packages/code-measures
+  - storytree/packages/evidence-seed
   - storytree/packages/forest
   - storytree/packages/forest-world
+  - storytree/packages/friction
   - storytree/packages/keys
   - storytree/packages/knowledge-core
+  - storytree/packages/leases
   - storytree/packages/library
   - storytree/packages/local-postgres
   - storytree/packages/map
   - storytree/packages/mark
+  - storytree/packages/plan-usage
   - storytree/packages/plugin-loader
   - storytree/packages/project-and-caller
+  - storytree/packages/property-checks
   - storytree/packages/repo-checks
   - storytree/packages/session-management
+  - storytree/packages/shown-words
+  - storytree/packages/surface-feedback
   - storytree/packages/test-waits
 
 # As storytree's pnpm-workspace.yaml has it, for the packages above.

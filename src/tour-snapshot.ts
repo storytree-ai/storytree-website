@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import type { AnnotatedTree, ArcView, Change, Holds, Line } from "@storytree/library";
 import { forestScene, storyNodes } from "@storytree/forest";
-import { replaceMachines } from "@storytree/forest/evidence-seed";
+import { replaceMachines } from "@storytree/evidence-seed";
 import type { ProjectSurvey } from "@storytree/forest/code-survey";
 import { saveForestSnapshot } from "@storytree/forest/snapshot";
 import { sheetLayout } from "@storytree/forest/view";

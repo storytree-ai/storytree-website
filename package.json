@@ -18,6 +18,7 @@
     "@react-three/fiber": "^9.6.1",
     "@storytree/arc-surface": "workspace:*",
     "@storytree/ci-health": "workspace:*",
+    "@storytree/evidence-seed": "workspace:*",
     "@storytree/forest": "workspace:*",
     "@storytree/forest-world": "workspace:*",
     "@storytree/knowledge-core": "workspace:*",
