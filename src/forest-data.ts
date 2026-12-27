@@ -1,8 +1,16 @@
-// Capability 3 · Saved snapshot. Type-only: browsers never import refresh/database code.
+// Capability 3 · Saved snapshot. Type-only: what the committed pictures hold (ADR-1636 in storytree's library: nothing here reads a library).
 import type { AnnotatedTree, ArcView, Change, Holds, Line } from "@storytree/library";
 import type { SessionWisp, StoryNode } from "@storytree/forest";
-import type { ForestSnapshot } from "@storytree/forest/snapshot";
-export type { ForestSnapshot };
+import type { ForestScene } from "@storytree/forest-world/scene";
+
+/** A saved drawing of a plan. */
+export interface ForestSnapshot {
+  version: 1;
+  capturedAt: string;
+  radius: number;
+  scene: ForestScene;
+  spots: [string, { x: number; y: number; z: number }][];
+}
 
 export type PublicActivity<T = Line> = T extends object ? { [K in keyof T as K extends "folder" | "machine" | "transcript" | "branch" | "task" ? never : K]: PublicActivity<T[K]> } : T;
 

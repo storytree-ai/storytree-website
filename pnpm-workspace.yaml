@@ -2,7 +2,6 @@
 # storytree/, pinned to a commit (ADR-1171 D2): the packages the site reaches, and the ones those reach.
 # The site imports only what their package.json `exports` declare (ADR-1112). Moving the pin is a commit.
 packages:
-  - storytree/packages/app-setup
   - storytree/packages/arc-surface
   - storytree/packages/base-dev-loop
   - storytree/packages/ci-health
