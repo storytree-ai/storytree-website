@@ -2,7 +2,7 @@
 
 The site draws the pictures it already has: `src/forest-snapshot.json` (storytree's own plan, saved on 2026-10-11),
 `src/shop-snapshot.json` (the shop the shorts draw) and the two stills, `public/forest-*.png`. They are kept as they
-are. Nothing in this repository reads a storytree library, by Mick's decision of 2026-12-26 (ADR-1636 in storytree's
+are. Nothing in this repository reads a storytree library, by the owner's decision of 2026-12-26 (ADR-1636 in storytree's
 library, `decision_ed135f01f346`).
 
 A later update is made by hand: take a fresh copy, put it here, and push it when it is ready. **Publish no fresh
