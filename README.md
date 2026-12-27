@@ -17,13 +17,13 @@ git add storytree pnpm-lock.yaml && git commit -m "storytree moves to <commit>"
 git clone --recurse-submodules <this repository>   # or: git submodule update --init
 pnpm install
 pnpm typecheck
-pnpm test          # node:test through tsx, against a throwaway Postgres (test.mjs)
+pnpm test          # node:test through tsx (test.mjs)
 pnpm build         # into dist/
 ```
 
-The saved map is storytree's own plan and code (ADR-1171 D4): `pnpm refresh:forest --from <ISO> --to <ISO>` reads
-storytree's library project and surveys the submodule's checkout (see FOREST.md). The first time on a machine, approve
-the submodule as storytree's checkout there: `storytree doctor --join storytree`, run in `storytree/`.
+The saved maps (`src/forest-snapshot.json`, `src/shop-snapshot.json` and the stills in `public/`) are kept as they are:
+nothing here reads a storytree library (ADR-1636 in storytree's library). A later update is made by hand, and no fresh
+picture is published until a way to strip private details exists again (see FOREST.md).
 
 Publishing: each push to main that CI passes runs **Publish website** (`.github/workflows/website.yml`), which builds
 the site and uploads it to the here.now site behind storytree.dev and storytree.dev/staging, when anything but this

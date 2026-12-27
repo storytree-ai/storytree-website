@@ -23,9 +23,6 @@ importers:
       '@storytree/arc-surface':
         specifier: workspace:*
         version: link:storytree/packages/arc-surface
-      '@storytree/ci-health':
-        specifier: workspace:*
-        version: link:storytree/packages/ci-health
       '@storytree/forest':
         specifier: workspace:*
         version: link:storytree/packages/forest
@@ -41,9 +38,6 @@ importers:
       '@storytree/mark':
         specifier: workspace:*
         version: link:storytree/packages/mark
-      '@storytree/project-and-caller':
-        specifier: workspace:*
-        version: link:storytree/packages/project-and-caller
       '@storytree/session-management':
         specifier: workspace:*
         version: link:storytree/packages/session-management
@@ -60,12 +54,6 @@ importers:
       '@remotion/renderer':
         specifier: 4.0.535
         version: 4.0.535(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@storytree/app-setup':
-        specifier: workspace:*
-        version: link:storytree/packages/app-setup
-      '@storytree/local-postgres':
-        specifier: workspace:*
-        version: link:storytree/packages/local-postgres
       '@storytree/repo-checks':
         specifier: workspace:*
         version: link:storytree/packages/repo-checks
@@ -75,9 +63,6 @@ importers:
       '@types/node':
         specifier: ^24.13.6
         version: 24.13.6
-      '@types/pg':
-        specifier: ^8.23.1
-        version: 8.23.1
       '@types/react':
         specifier: ^19.1.8
         version: 19.3.0
@@ -90,70 +75,12 @@ importers:
       happy-dom:
         specifier: 'catalog:'
         version: 20.14.5
-      pg:
-        specifier: ^8.23.0
-        version: 8.23.0
       playwright-core:
         specifier: 1.60.0
         version: 1.60.0
       remotion:
         specifier: 4.0.535
         version: 4.0.535(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      tsx:
-        specifier: ^4.23.15
-        version: 4.23.15
-      typescript:
-        specifier: ~7.0.2
-        version: 7.0.2
-
-  storytree/packages/app-setup:
-    dependencies:
-      '@storytree/library':
-        specifier: workspace:*
-        version: link:../library
-      '@storytree/local-postgres':
-        specifier: workspace:*
-        version: link:../local-postgres
-      '@storytree/map':
-        specifier: workspace:*
-        version: link:../map
-      '@storytree/plugin-loader':
-        specifier: workspace:*
-        version: link:../plugin-loader
-      '@storytree/project-and-caller':
-        specifier: workspace:*
-        version: link:../project-and-caller
-      '@storytree/session-management':
-        specifier: workspace:*
-        version: link:../session-management
-      posthog-node:
-        specifier: 5.55.0
-        version: 5.55.0
-      smol-toml:
-        specifier: 1.9.1
-        version: 1.9.1
-      zod:
-        specifier: ^4.6.5
-        version: 4.6.5
-    devDependencies:
-      '@storytree/test-waits':
-        specifier: workspace:*
-        version: link:../test-waits
-      '@types/node':
-        specifier: ^24.13.6
-        version: 24.13.6
-      '@types/pg':
-        specifier: ^8.23.1
-        version: 8.23.1
-      esbuild:
-        specifier: ^0.28.2
-        version: 0.28.2
-      happy-dom:
-        specifier: 'catalog:'
-        version: 20.14.5
-      pg:
-        specifier: ^8.23.0
-        version: 8.23.0
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
@@ -1450,12 +1377,6 @@ packages:
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
     engines: {node: '>=14'}
 
-  '@posthog/core@1.55.3':
-    resolution: {integrity: sha512-XnmG9jo7WlxTeN4oCNWH4ESLQHR6ZPZ+mcq+8JxU62k5i1BAe3BSrybnmXHjqKp7e3rUvLK2bOzGZGSlfHvlNA==}
-
-  '@posthog/types@1.413.0':
-    resolution: {integrity: sha512-tYAVzNojWckuG/wxBB0fwE70sFruQQq4xbhkci7eH2ARU3mMfUTkvpN1HwBMpm0AtbxidLiH0IFvagmdJ8opPw==}
-
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==}
 
@@ -2736,15 +2657,6 @@ packages:
     resolution: {integrity: sha512-9ZhXKM/rw350N1ovuWHbGxnGh/SNJ4cnxHiM0rxE4VN41wsg8P8zWn9hv/buK00RP4WvlOyr/RBDiptyxVbkZQ==}
     engines: {node: '>=0.10.0'}
 
-  posthog-node@5.55.0:
-    resolution: {integrity: sha512-8dFtlDTqs0CKGZ8t4mUnk4NdShAgzru3B9D0MfM/NTBzlRyAjctivzWINLtMLRQxYjvgBohxy7RTwiQf4mPycQ==}
-    engines: {node: ^20.20.0 || >=22.22.0}
-    peerDependencies:
-      rxjs: ^7.0.0
-    peerDependenciesMeta:
-      rxjs:
-        optional: true
-
   potpack@1.0.2:
     resolution: {integrity: sha512-choctRBIV9EMT9WGAZHn3V7t0Z2pMQyl0EZE6pFc/6ml3ssw7Dlf/oAOvFwjm1HVsqfQN8GfeFyJ+d8tRzqueQ==}
 
@@ -3728,12 +3640,6 @@ snapshots:
 
   '@pkgjs/parseargs@0.11.0':
     optional: true
-
-  '@posthog/core@1.55.3':
-    dependencies:
-      '@posthog/types': 1.413.0
-
-  '@posthog/types@1.413.0': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 
@@ -5107,10 +5013,6 @@ snapshots:
   postgres-interval@1.2.0:
     dependencies:
       xtend: 4.0.2
-
-  posthog-node@5.55.0:
-    dependencies:
-      '@posthog/core': 1.55.3
 
   potpack@1.0.2: {}
 

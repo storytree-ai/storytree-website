@@ -1,36 +1,20 @@
 # The saved forest
 
-From the checkout root, refresh the public reading with an explicit recording window:
+The site draws the pictures it already has: `src/forest-snapshot.json` (storytree's own plan, saved on 2026-10-11),
+`src/shop-snapshot.json` (the shop the shorts draw) and the two stills, `public/forest-*.png`. They are kept as they
+are. Nothing in this repository reads a storytree library, by Mick's decision of 2026-12-26 (ADR-1636 in storytree's
+library, `decision_ed135f01f346`).
 
-```sh
-pnpm refresh:forest --from 2026-10-02T17:30:00.000Z --to 2026-10-02T21:45:00.000Z
-```
+A later update is made by hand: take a fresh copy, put it here, and push it when it is ready. **Publish no fresh
+picture until a way to strip private details exists again.** The code that did it was removed with the refresh; it is in
+this repository's git history (`src/tour-snapshot.ts` at `bb04ef5`) as a starting point. A picture stays in git history
+once pushed, so a detail that slips through cannot be taken back.
 
-The website owns the publication policy. It reads the marker's selected project
-through the library and Session management's public exports, surveys the main checkout
-through `@storytree/forest/code-survey`, and draws land with `forestScene`,
-`storyNodes`, `growPlanet` and the arc surface's `workStates`. The Node-only
-refresh resolves the forest's installed arc-surface dependency through its public
-entry. `saveForestSnapshot` replaces the file only after every read and privacy
-check succeeds; a failure keeps the old snapshot.
+What a saved picture never holds is contracts 3.3, 3.14 and 3.16, which `src/saved-snapshot.test.ts` checks on the
+committed files. That test finds known kinds of private detail; it strips nothing, and passing it does not make a fresh
+copy safe to publish.
 
-Under ADR-0852 D4, the committed reading now carries surveyed territories, files
-and imports, story places, plan descriptions and health, selected knowledge-change
-fields, open arc views with only what the arcs drawer shows (an open question's
-full text, a settled question's title and answer, never an increment's body), and
-dated activity. The window is one whose sessions read notes whole, so a picked
-session draws its reading path. The
-recording window includes `from` and excludes `to`; every line retains its project.
-Only session start/end/name, subagent start, note reads, claims/releases, landings,
-closures, merges and close-outs are kept. Folder, machine, transcript, branch and
-task fields are removed recursively. Home paths and the configured cloud project
-id are redacted; recognisable credentials in retained text refuse the refresh.
-No raw transcript or command event is exported. Library, history, activity and
-code are read separately: this is a dated reading, not an atomic backup.
-
-`forest-data.ts` carries browser-safe types. The refresh tests pin the retained
-records, the arc fields the drawer shows, half-open recording boundaries, project identity,
-recursive scrubbing and preservation of the previous file when a secret is found.
+`forest-data.ts` carries the pictures' types.
 
 The browser entry waits for the text page to paint and for the map to enter the
 viewport before importing React, the committed JSON and the public
@@ -39,9 +23,8 @@ drawn. Missing WebGL, download or initialization failures, a 15-second startup
 timeout, and context loss leave the still in place. No JavaScript is needed for
 the still. The map renders on demand and is turned by dragging it.
 
-Refresh the two stills (`public/forest-*.png`) whenever the JSON or shared renderer changes. They are captured from the
-website's own live drawing of the framed map, with the frame's buttons and notes hidden. From the checkout root, after
-refreshing the snapshot above:
+Retake the two stills (`public/forest-*.png`) whenever the JSON or shared renderer changes. They are captured from the
+website's own live drawing of the framed map, with the frame's buttons and notes hidden. From the checkout root:
 
 ```sh
 pnpm --filter @storytree/website build
